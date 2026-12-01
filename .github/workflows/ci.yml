@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests (game rules)
+        run: npm test
+      - name: Browser test in headless Chrome
+        run: |
+          mkdir -p shots
+          SHOTS=shots CHROME=google-chrome node test/e2e.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-screenshots
+          path: shots/
