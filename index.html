@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumio Aimflick</title>
+<meta name="description" content="Three quick aim and reaction games. No install, no account, nothing leaves your device.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="arena" aria-label="Game arena"></canvas>
+
+<div id="menu" class="card">
+  <h1>Aimflick</h1>
+  <p class="sub">Three quick aim games. 30 seconds each. Everything stays on your device.</p>
+  <div class="modes">
+    <button class="mode" data-mode="flick"><b>Flick</b><span>Hit targets as fast as you can</span><em id="best-flick">No score yet</em></button>
+    <button class="mode" data-mode="track"><b>Track</b><span>Keep the cursor on a moving target</span><em id="best-track">No score yet</em></button>
+    <button class="mode" data-mode="reaction"><b>Reaction</b><span>Click the moment it turns green</span><em id="best-reaction">No score yet</em></button>
+  </div>
+  <p class="hint">Esc leaves a run. Mouse or touch both work. <button id="reset" class="link">Clear saved scores</button></p>
+</div>
+
+<div id="result" class="card hidden" role="dialog" aria-live="polite">
+  <h2 id="r-title"></h2>
+  <p id="r-new" class="new hidden">New personal best</p>
+  <div id="r-stats" class="stats"></div>
+  <div class="row">
+    <button id="again" class="primary">Play again</button>
+    <button id="back">Menu</button>
+  </div>
+</div>
+
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
