@@ -152,9 +152,8 @@
     raf = requestAnimationFrame(loop);
   }
 
-  function circle(x, y, r, fill, glow) {
+  function circle(x, y, r, fill) {
     ctx.save();
-    if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 28; }
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
     ctx.restore();
   }
@@ -165,39 +164,35 @@
   }
 
   function draw(now, count) {
-    var bg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) / 1.2);
-    bg.addColorStop(0, "#161a30"); bg.addColorStop(1, "#0a0b14");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    if (state.screen === "count") { text(String(count), W / 2, H / 2 + 36, 110, "#eef0ff"); text(G.MODES[run.mode].help, W / 2, H / 2 + 90, 18, "#9aa0c8"); return; }
+    ctx.fillStyle = "#1c1917"; ctx.fillRect(0, 0, W, H);
+    if (state.screen === "count") { text(String(count), W / 2, H / 2 + 36, 110, "#f5f1ea"); text(G.MODES[run.mode].help, W / 2, H / 2 + 90, 18, "#a8a29e"); return; }
     var m = G.MODES[run.mode], el = (now - run.t0) / 1000;
     if (run.mode === "flick") {
       var t = run.target, age = Math.min(1, (now - run.spawnAt) / 1000);
-      circle(t.x, t.y, t.r + 10, "rgba(124,92,255,0.18)");
-      circle(t.x, t.y, t.r, "#7c5cff", "#7c5cff");
-      circle(t.x, t.y, t.r * 0.62, "#22e6c7");
-      circle(t.x, t.y, t.r * 0.24, "#0d0f1a");
+      circle(t.x, t.y, t.r, "#6fae4f");
+      circle(t.x, t.y, t.r * 0.62, "#f5f1ea");
+      circle(t.x, t.y, t.r * 0.24, "#1c1917");
       ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(t.x, t.y, t.r + 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - age)); ctx.stroke();
       hud("Time " + Math.max(0, Math.ceil(m.seconds - el)) + "s", run.times.length + " hits | " + run.misses + " misses");
     } else if (run.mode === "track") {
       var k = run.tracker, on = Math.hypot(pointer.x - k.x, pointer.y - k.y) <= k.r;
-      circle(k.x, k.y, k.r + 12, on ? "rgba(34,230,199,0.22)" : "rgba(255,92,138,0.2)");
-      circle(k.x, k.y, k.r, on ? "#22e6c7" : "#ff5c8a", on ? "#22e6c7" : "#ff5c8a");
-      circle(k.x, k.y, k.r * 0.2, "#0d0f1a");
+      circle(k.x, k.y, k.r, on ? "#6fae4f" : "#78716c");
+      circle(k.x, k.y, k.r * 0.2, "#1c1917");
       hud("Time " + Math.max(0, Math.ceil(m.seconds - el)) + "s", Math.round(Math.min(1, run.onMs / Math.max(1, el * 1000)) * 100) + "% on target");
     } else {
       var go = run.phase === "go", early = run.phase === "early";
-      ctx.fillStyle = go ? "#12b886" : early ? "#c92a52" : "#2b3066"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = go ? "#6fae4f" : early ? "#78716c" : "#44403c"; ctx.fillRect(0, 0, W, H);
       var msg = go ? "CLICK!" : early ? "Too early" : run.phase === "shown" ? run.lastMs + " ms" : "Wait for green...";
-      text(msg, W / 2, H / 2 + 20, 72, "#ffffff");
+      text(msg, W / 2, H / 2 + 20, 72, go ? "#1c1917" : "#f5f1ea");
       hud("Round " + Math.min(run.rounds.length + (go || run.phase === "wait" ? 1 : 0), m.rounds) + " of " + m.rounds, "");
     }
   }
 
   function hud(left, right) {
-    text(left, 24, 40, 22, "#eef0ff", "left");
-    text(right, W - 24, 40, 18, "#9aa0c8", "right");
-    text("Esc to quit", W / 2, H - 20, 13, "rgba(154,160,200,0.7)");
+    text(left, 24, 40, 22, "#f5f1ea", "left");
+    text(right, W - 24, 40, 18, "#a8a29e", "right");
+    text("Esc to quit", W / 2, H - 20, 13, "rgba(168,162,158,0.7)");
   }
 
   function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
@@ -216,12 +211,9 @@
   });
 
   showBests();
-  // Menu backdrop: a dark gradient with a few soft circles.
+  // Menu backdrop: a flat dark fill.
   function backdrop() {
-    var bg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) / 1.2);
-    bg.addColorStop(0, "#161a30"); bg.addColorStop(1, "#0a0b14");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < 9; i++) circle(W * ((i * 0.137 + 0.08) % 1), H * ((i * 0.291 + 0.12) % 1), 18 + (i % 4) * 9, "rgba(124,92,255,0.12)");
+    ctx.fillStyle = "#1c1917"; ctx.fillRect(0, 0, W, H);
   }
   backdrop();
   window.addEventListener("resize", function () { if (state.screen === "menu") backdrop(); });

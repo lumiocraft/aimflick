@@ -2,8 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/lumiocraft/lumio-aimflick/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-aimflick/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-aimflick" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/dependencies-none-22e6c7" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-aimflick?color=555555" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/dependencies-none-2ea44f" alt="No dependencies">
 </p>
 
 <p align="center"><img src="assets/menu.png" alt="Aimflick menu with the three modes" width="720"></p>
@@ -42,6 +42,10 @@ Or serve the folder with any static host. Nothing is built and nothing is instal
 - Tested in headless Chrome (desktop size) by the automated test below. I have not tested other browsers or phones by hand. Touch is wired up through pointer events but is not tested on a real device.
 - The tracker only checks the cursor position, so on touch screens you have to keep your finger down and moving.
 - Your best scores live in your browser's local storage. Clearing site data, using private mode, or another browser means they are gone. There are no leaderboards and no online features.
+
+## Look
+
+Warm charcoal with one green accent, solid fills only. Green is the signal for "go" and "on target", which is what the Reaction and Track modes ask you to react to. No gradients or glows.
 
 ## Privacy
 
