@@ -1,4 +1,4 @@
-/* Lumio Aimflick: game rules. Pure functions, no DOM, so they can be tested in Node.
+/* Aimflick: game rules. Pure functions, no DOM, so they can be tested in Node.
    Works as a plain <script> (window.AimflickGame) and with require() in tests. */
 (function (root) {
   "use strict";

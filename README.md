@@ -1,8 +1,8 @@
-<h1 align="center">Lumio Aimflick</h1>
+<h1 align="center">Aimflick</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-aimflick/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-aimflick/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-aimflick?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/aimflick/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/aimflick/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/aimflick?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/dependencies-none-2ea44f" alt="No dependencies">
 </p>
 
@@ -49,7 +49,7 @@ Warm charcoal with one green accent, solid fills only. Green is the signal for "
 
 ## Privacy
 
-No network requests, no analytics, no cookies, no accounts. The only thing stored is your best scores, in your browser's local storage under `lumio-aimflick-bests-v1`. **Clear saved scores** on the menu deletes them. The game never reads your files, camera, microphone or location.
+No network requests, no analytics, no cookies, no accounts. The only thing stored is your best scores, in your browser's local storage under `aimflick-bests-v1`. **Clear saved scores** on the menu deletes them. The game never reads your files, camera, microphone or location.
 
 ## How it was built and tested
 

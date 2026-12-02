@@ -1,4 +1,4 @@
-/* Lumio Aimflick: screen, input and drawing. The rules live in game.js. */
+/* Aimflick: screen, input and drawing. The rules live in game.js. */
 (function () {
   "use strict";
   var G = window.AimflickGame;
@@ -6,7 +6,7 @@
   var ctx = canvas.getContext("2d");
   var $ = function (id) { return document.getElementById(id); };
   var menu = $("menu"), result = $("result");
-  var KEY = "lumio-aimflick-bests-v1";
+  var KEY = "aimflick-bests-v1";
 
   var W = 0, H = 0, dpr = 1;
   function resize() {
