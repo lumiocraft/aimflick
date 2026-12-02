@@ -71,7 +71,7 @@ await t("flick: hit targets, one miss, result screen, best saved", async () => {
   assert.strictEqual(await ev("__aimflick().screen"), "result");
   assert.strictEqual(await ev('document.getElementById("r-new").classList.contains("hidden")'), false);
   await shot("flick-result.png");
-  assert.ok((await ev("localStorage.getItem('lumio-aimflick-bests-v1')")).includes('"flick"'));
+  assert.ok((await ev("localStorage.getItem('aimflick-bests-v1')")).includes('"flick"'));
 });
 
 await t("track: cursor on target scores time", async () => {
