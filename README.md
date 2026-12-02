@@ -65,3 +65,7 @@ Aim trainers already exist: Aim Lab and KovaaK's are full desktop programs, and 
 ## License
 
 MIT, see [LICENSE](LICENSE). All code and art in this repo are original.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
