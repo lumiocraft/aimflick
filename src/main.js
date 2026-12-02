@@ -7,6 +7,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var menu = $("menu"), result = $("result");
   var KEY = "aimflick-bests-v1";
+  G.migrateKey(window.localStorage, "lumio-aimflick-bests-v1", KEY); // saved bests from before the rename
 
   var W = 0, H = 0, dpr = 1;
   function resize() {

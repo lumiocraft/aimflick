@@ -137,9 +137,21 @@
     return { bests: out, isNew };
   }
 
+  // Copies a saved value from an old storage key to a new one, once. It never
+  // overwrites the new key and never removes the old one. Returns true if it copied.
+  function migrateKey(storage, oldKey, newKey) {
+    try {
+      if (storage.getItem(newKey) !== null) return false;
+      const v = storage.getItem(oldKey);
+      if (v === null) return false;
+      storage.setItem(newKey, v);
+      return true;
+    } catch (e) { return false; }
+  }
+
   const api = {
     createRng, MODES, nextTarget, isHit, flickPoints, median, summarizeFlick,
-    newTracker, stepTracker, summarizeTrack, reactionDelay, summarizeReaction, flickRank, mergeBest,
+    newTracker, stepTracker, summarizeTrack, reactionDelay, summarizeReaction, flickRank, mergeBest, migrateKey,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AimflickGame = api;

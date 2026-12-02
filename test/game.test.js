@@ -110,3 +110,18 @@ test("personal bests only change when beaten", () => {
   r = G.mergeBest({}, "track", { score: 0, share: 0 });
   assert.ok(!r.isNew);
 });
+
+test("migrateKey copies the old key once and never overwrites or deletes", () => {
+  const mk = (o) => ({ d: Object.assign({}, o), getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = String(v); } });
+  const a = mk({ old: "1" });
+  assert.strictEqual(G.migrateKey(a, "old", "new"), true);
+  assert.strictEqual(a.d.new, "1");
+  assert.strictEqual(a.d.old, "1");
+  const b = mk({ old: "1", new: "2" });
+  assert.strictEqual(G.migrateKey(b, "old", "new"), false);
+  assert.strictEqual(b.d.new, "2");
+  const c = mk({});
+  assert.strictEqual(G.migrateKey(c, "old", "new"), false);
+  assert.ok(!("new" in c.d));
+  assert.strictEqual(G.migrateKey(null, "old", "new"), false);
+});
