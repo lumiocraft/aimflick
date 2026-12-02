@@ -65,10 +65,3 @@ Aim trainers already exist: Aim Lab and KovaaK's are full desktop programs, and 
 ## License
 
 MIT, see [LICENSE](LICENSE). All code and art in this repo are original.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>
