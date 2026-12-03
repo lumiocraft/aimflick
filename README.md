@@ -12,6 +12,14 @@
 
 Aimflick is three short aim and reaction games in one web page. Open `index.html` and play. Your personal bests are saved in your own browser only.
 
+## Start here
+
+1. Download `aimflick.zip` from the [latest release](https://github.com/lumiocraft/aimflick/releases/latest) and unzip it.
+
+2. Open `index.html` in a browser. There is no build step and no server.
+
+3. Move the mouse and click. Everything runs on your machine; nothing is uploaded.
+
 ## The three modes
 
 | Mode | What you do | Score |
