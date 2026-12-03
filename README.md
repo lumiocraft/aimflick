@@ -14,7 +14,7 @@ Aimflick is three short aim and reaction games in one web page. Open `index.html
 
 ## Start here
 
-1. Download `aimflick.zip` from the [latest release](https://github.com/lumiocraft/aimflick/releases/latest) and unzip it.
+1. Download `aimflick-1.0.1-offline.zip` from the [latest release](https://github.com/lumiocraft/aimflick/releases/latest) and unzip it.
 
 2. Open `index.html` in a browser. There is no build step and no server.
 
